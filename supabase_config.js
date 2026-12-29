@@ -1,8 +1,5 @@
-// SHIT v5.0 — Supabase Auto-Config
-// Apna Project URL aur anon public key yahan paste karo (Project Settings -> API)
-// NOTE: service_role key KABHI bhi yahan mat daalna!
-
+// SHIT — Live Supabase Auto-Config
 window.SHIT_SUPABASE_CONFIG = {
-  url: "https://YOUR_PROJECT_ID.supabase.co",
-  anonKey: "YOUR_ANON_PUBLIC_KEY"
+  url: "https://ajdxinydutalzftreypc.supabase.co",
+  anonKey: "sb_publishable_nonFQuCiwtY5OZsvID8pEA_8GEsCotx"
 };
