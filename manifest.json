@@ -5,5 +5,9 @@
   "display": "standalone",
   "background_color": "#070709",
   "theme_color": "#b8ff00",
-  "description": "Desi x Global Shitposting, Clips, Global Music, Voice Shitposts, Private DMs & Ratio Battles"
+  "icons": [
+    { "src": "/logo.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/favicon-32x32.png", "sizes": "32x32", "type": "image/png" }
+  ]
 }
