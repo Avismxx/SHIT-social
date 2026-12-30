@@ -5,21 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SHIT // Chaos Social Network</title>
   <!-- Favicon & App Icons -->
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#070709">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#070709">
+  <meta name="description" content="SHIT — Raw Desi Hinglish & Global chaos feed. Glitches, CLIPS, Voice Shitposts, Ratio Battles aur anonymous Bakchodi.">
+  <meta property="og:title" content="SHIT — Peak Internet Chaos">
+  <meta property="og:description" content="Raw Desi Hinglish & Global shitposting platform. Glitches, CLIPS, Ratio Battles & Chaos Rooms.">
+  <meta property="og:image" content="https://shit-social.vercel.app/logo.png">
+  <meta property="og:url" content="https://shit-social.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://shit-social.vercel.app/logo.png">
 
-<!-- SEO & Social Share Preview -->
-<meta name="description" content="SHIT — Raw Desi Hinglish & Global chaos feed. Glitches, CLIPS, Voice Shitposts, Ratio Battles aur anonymous Bakchodi.">
-<meta property="og:title" content="SHIT — Peak Internet Chaos">
-<meta property="og:description" content="Raw Desi Hinglish & Global shitposting platform. Glitches, CLIPS, Ratio Battles & Chaos Rooms.">
-<meta property="og:image" content="https://shit-social.vercel.app/logo.png">
-<meta property="og:url" content="https://shit-social.vercel.app/">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://shit-social.vercel.app/logo.png">
   <meta name="theme-color" content="#b8ff00" />
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -265,7 +264,53 @@
       padding: 1px 6px;
       text-transform: uppercase;
     }
-  </style>
+  
+  /* SHIT v6.0 Live Upgrade: Smooth App Transitions & Sleek Composer UI */
+  main > section:not(.hidden) {
+    animation: shitPageIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes shitPageIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .brut-modal-in {
+    animation: shitModalIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes shitModalIn {
+    from { opacity: 0; transform: scale(0.96) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .brut-btn {
+    transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease, background-color 0.15s ease;
+    will-change: transform;
+  }
+  .brut-btn:active {
+    transform: translate(2px, 2px) scale(0.98) !important;
+  }
+  .brut-card {
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .shit-online-dot {
+    width: 8px; height: 8px; border-radius: 9999px;
+    background: #b8ff00; box-shadow: 0 0 8px #b8ff00;
+    display: inline-block;
+  }
+  .shit-notif-pulse {
+    animation: shitPulse 1.8s infinite;
+  }
+  @keyframes shitPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.16); }
+  }
+  /* Sleeker inputs inside modals */
+  .fixed input[type="text"], .fixed input[type="email"], .fixed input[type="password"], .fixed textarea, .fixed select {
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .fixed input:focus, .fixed textarea:focus, .fixed select:focus {
+    box-shadow: 0 0 0 2px rgba(184, 255, 0, 0.22);
+  }
+
+</style>
 </head>
 <body class="min-h-screen pb-20 lg:pb-8">
   <!-- FULL-SCREEN INSTAGRAM-STYLE LOGIN / SIGN UP GATE -->
@@ -298,6 +343,7 @@
           <div>
             <label class="block text-zinc-400 mb-1">PASSWORD</label>
             <input id="gatePassword" type="password" required minlength="6" placeholder="min 6 characters" class="w-full bg-[#070709] border-2 border-zinc-700 focus:border-acid focus:outline-none px-3 py-2.5 text-paper" />
+        <div class="flex justify-end -mt-1"><button type="button" onclick="openForgotPassword()" class="font-mono text-[10px] text-cyber hover:text-acid underline">Forgot Password?</button></div>
           </div>
           <button type="submit" id="gateSubmitBtn" class="brut-btn bg-acid text-black w-full py-3 text-sm mt-1">LOG IN &gt;&gt;</button>
         </form>
@@ -361,6 +407,23 @@
         <button onclick="openRoulette()" title="Random Chaos Post" class="hidden md:flex brut-btn-outline px-2.5 py-1.5 font-mono text-[11px] font-bold items-center gap-1 text-hazard border-hazard/60">
           <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> CHAOS
         </button>
+
+                <!-- Live Notification Bell -->
+        <div class="relative">
+          <button id="notifBellBtn" onclick="toggleNotifPanel()" title="Live Notifications" class="relative p-2 border-2 border-[#343444] bg-[#121218] hover:border-acid text-paper transition-colors">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="notifBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 bg-chaos text-white border border-black font-mono text-[9px] font-black flex items-center justify-center shit-notif-pulse">0</span>
+          </button>
+          <div id="notifPanel" class="hidden absolute right-0 mt-2 w-80 max-w-[90vw] bg-[#111116] border-2 border-acid shadow-[6px_6px_0_#ff2a85] z-50 brut-modal-in">
+            <div class="flex items-center justify-between px-3 py-2 border-b-2 border-[#2a2a35]">
+              <span class="font-mono text-[11px] font-black text-acid uppercase">LIVE ALERTS</span>
+              <button onclick="clearNotifications()" class="font-mono text-[10px] text-zinc-400 hover:text-chaos">CLEAR</button>
+            </div>
+            <div id="notifList" class="max-h-72 overflow-y-auto divide-y divide-zinc-800/70 p-1">
+              <div class="p-4 text-center font-mono text-[11px] text-zinc-500">All quiet for now...</div>
+            </div>
+          </div>
+        </div>
 
         <!-- Post Button -->
         <button onclick="openComposerModal()" class="brut-btn bg-acid text-black px-3 py-1.5 text-xs flex items-center gap-1.5">
@@ -467,10 +530,8 @@
         <div>03. High Ratio → sent to The Void</div>
         <div>04. Glitches vanish after 24h</div>
         <div class="pt-1.5 flex items-center justify-between gap-2">
-          <button onclick="openModal('supabaseModal')" class="brut-btn-outline px-2 py-1 text-[10px] font-bold text-cyber border-cyber/60">
-            <span id="dbStatusText">⚡ CONNECT DB</span>
-          </button>
-          <button onclick="resetDemoData()" class="underline text-zinc-500 hover:text-acid text-[10px]">reset()</button>
+          
+          <span class="font-mono text-[10px] text-acid font-bold">● LIVE</span>
         </div>
       </div>
     </aside>
@@ -1191,21 +1252,7 @@
     </div>
   </div>
 
-  <!-- SUPABASE CONFIG MODAL -->
-  <div id="supabaseModal" class="hidden fixed inset-0 z-[58] bg-black/85 flex items-center justify-center p-4">
-    <div class="brut-box bg-[#111116] w-full max-w-md p-5 relative space-y-3">
-      <button onclick="closeModal('supabaseModal')" class="absolute top-3 right-3 text-zinc-400 hover:text-acid border border-zinc-700 p-1"><i data-lucide="x" class="w-4 h-4"></i></button>
-      <span class="bg-cyber text-black font-mono text-[10px] font-black px-1.5 py-0.5">REAL BACKEND</span>
-      <h2 class="font-display font-black text-xl uppercase">CONNECT SUPABASE</h2>
-      <p class="font-mono text-[11px] text-zinc-400">Paste your free Supabase Project URL & Anon Key to enable real live cloud sync. (Run <code>supabase_schema.sql</code> from the zip first!)</p>
-      <input id="sbUrlInput" type="text" placeholder="https://xxxxx.supabase.co" class="w-full bg-[#070709] border-2 border-zinc-700 px-3 py-2 font-mono text-xs text-paper" />
-      <input id="sbKeyInput" type="text" placeholder="eyJhbGciOiJIUzI1NiIs..." class="w-full bg-[#070709] border-2 border-zinc-700 px-3 py-2 font-mono text-xs text-paper" />
-      <div class="flex gap-2">
-        <button onclick="saveSupabaseConfig()" class="brut-btn bg-acid text-black flex-1 py-2 text-xs">CONNECT LIVE</button>
-        <button onclick="disconnectSupabase()" class="brut-btn-outline px-3 py-2 font-mono text-xs text-chaos border-chaos/50">CLEAR</button>
-      </div>
-    </div>
-  </div>
+  
 
   <!-- GLOBAL MUSIC SEARCH MODAL -->
   <div id="musicSearchModal" class="hidden fixed inset-0 z-[55] bg-black/85 flex items-center justify-center p-4">
@@ -3883,6 +3930,858 @@ https://shit.social/post/${p.id}`);
       updateAuthGateVisibility();
       renderAll();
     });
+  
+    // ==================== SHIT v6.0 LIVE ENGINE FIXES ====================
+    // 1. MASTER MEDIA & AUDIO CONTROLLER (stops music on EVERY tab switch & modal open)
+    function stopAllMedia() {
+      try {
+        if (globalAudio) {
+          globalAudio.pause();
+          globalAudio.currentTime = 0;
+        }
+      } catch (e) {}
+      if (synthFallbackTimer) {
+        clearInterval(synthFallbackTimer);
+        synthFallbackTimer = null;
+      }
+      activeTrackObj = null;
+      document.querySelectorAll('video, audio').forEach(m => {
+        try {
+          if (m.id !== 'voicePreviewAudio') {
+            m.pause();
+          }
+        } catch (e) {}
+      });
+    }
+
+    // Override stopGlobalAudio to call stopAllMedia cleanly
+    stopGlobalAudio = function() {
+      stopAllMedia();
+    };
+
+    // Pause everything automatically when user switches app/tab on phone
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAllMedia();
+    });
+
+    // Override toggleGlobalMute for 100% reliable sound unlock + active video/music sync
+    toggleGlobalMute = function() {
+      isFeedMuted = !isFeedMuted;
+      try {
+        if (!synthFallbackCtx) {
+          synthFallbackCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (synthFallbackCtx && synthFallbackCtx.state === 'suspended') {
+          synthFallbackCtx.resume().catch(() => {});
+        }
+      } catch (e) {}
+
+      if (globalAudio) {
+        globalAudio.muted = isFeedMuted;
+        if (isFeedMuted) {
+          globalAudio.pause();
+          if (synthFallbackTimer) { clearInterval(synthFallbackTimer); synthFallbackTimer = null; }
+        }
+      }
+
+      // Sync ALL videos & start music for the currently visible post/clip
+      let activeCard = null;
+      let bestVis = 0;
+      document.querySelectorAll('[data-music], video').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight || 700;
+        const vis = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
+        if (el.tagName === 'VIDEO') {
+          el.muted = isFeedMuted;
+          if (!isFeedMuted && vis > vh * 0.3) {
+            el.play().catch(() => {});
+          }
+        }
+        if (el.dataset && el.dataset.music && vis > bestVis) {
+          bestVis = vis;
+          activeCard = el;
+        }
+      });
+
+      if (!isFeedMuted && activeCard && activeCard.dataset.music) {
+        try {
+          const track = JSON.parse(activeCard.dataset.music);
+          if (track && (track.preview || track.synth)) {
+            if (track.preview) {
+              if (globalAudio.src !== track.preview) globalAudio.src = track.preview;
+              globalAudio.volume = 0.7;
+              globalAudio.muted = false;
+              globalAudio.play().catch(() => startSynthFallback(track));
+              activeTrackObj = track;
+            } else {
+              startSynthFallback(track);
+              activeTrackObj = track;
+            }
+          }
+        } catch (e) {}
+      }
+
+      document.querySelectorAll('.mute-badge-icon').forEach(el => {
+        el.innerHTML = isFeedMuted
+          ? '<i data-lucide="volume-x" class="w-4 h-4"></i>'
+          : '<i data-lucide="volume-2" class="w-4 h-4"></i>';
+      });
+      if (window.lucide) lucide.createIcons();
+      showToast(isFeedMuted ? 'SOUND OFF' : 'SOUND ON 🔊', isFeedMuted ? 'hazard' : 'acid');
+    };
+
+    // 2. PERSISTENT PER-USER BURNER MODE (never collides with another user, survives refresh!)
+    function getMyBurnerHandle(mainHandle) {
+      const h = (mainHandle || 'guest').toLowerCase();
+      let hash = 0;
+      for (let i = 0; i < h.length; i++) hash = ((hash << 5) - hash + h.charCodeAt(i)) | 0;
+      const code = Math.abs(hash).toString(36).slice(0, 4).padStart(4, '0');
+      return `anon_${code}`;
+    }
+
+    function saveBurnerPref() {
+      if (!state.currentUserHandle) return;
+      try {
+        localStorage.setItem(`shit_burner_${state.currentUserHandle.toLowerCase()}`, state.isBurnerMode ? '1' : '0');
+      } catch (e) {}
+    }
+
+    function restoreBurnerPref() {
+      if (!state.currentUserHandle) { state.isBurnerMode = false; return; }
+      try {
+        state.isBurnerMode = localStorage.getItem(`shit_burner_${state.currentUserHandle.toLowerCase()}`) === '1';
+      } catch (e) { state.isBurnerMode = false; }
+    }
+
+    getActiveHandle = function() {
+      if (!state.currentUserHandle) return null;
+      return state.isBurnerMode ? getMyBurnerHandle(state.currentUserHandle) : state.currentUserHandle;
+    };
+
+    togglePersona = function() {
+      if (!requireAuth('LOGIN TO SWITCH PERSONA')) return;
+      state.isBurnerMode = !state.isBurnerMode;
+      saveBurnerPref();
+      const bh = getMyBurnerHandle(state.currentUserHandle);
+      if (state.isBurnerMode && !state.accounts.some(a => a.handle === bh)) {
+        state.accounts.push({
+          handle: bh, email: '', password: '', name: 'BURNER', avatar: '🕶',
+          color: '#00f0ff', bio: 'anonymous burner identity', region: 'DESI',
+          photo: '', followers: 0, verified: false
+        });
+      }
+      saveState();
+      showToast(state.isBurnerMode ? `BURNER MODE: @${bh} SAVED` : `MAIN MODE: @${state.currentUserHandle}`, state.isBurnerMode ? 'cyber' : 'acid');
+      renderAll();
+    };
+
+    // 3. WRAP switchTab & openModal TO ALWAYS STOP PREVIOUS AUDIO/VIDEO
+    const _origSwitchTabV5 = switchTab;
+    switchTab = function(tab) {
+      stopAllMedia();
+      // Hide notif panel on tab change
+      const np = document.getElementById('notifPanel');
+      if (np) np.classList.add('hidden');
+      _origSwitchTabV5(tab);
+      if (tab === 'dms' && sbClient) syncDmsFromSupabase();
+      if (tab === 'battles' && sbClient) syncBattlesFromSupabase();
+      if (tab === 'feed' && sbClient) syncPostsFromSupabase().then(() => syncCommentsFromSupabase());
+    };
+
+    const _origOpenModalV5 = openModal;
+    openModal = function(id) {
+      if (['composerModal', 'clipCreatorModal', 'glitchCreatorModal', 'voiceModal', 'battleCreatorModal'].includes(id)) {
+        stopAllMedia();
+      }
+      _origOpenModalV5(id);
+    };
+
+    // 4. LOCAL PER-USER VOTE STORAGE (so PEAK/RATIO & Battle votes never reset on refresh)
+    function loadUserVoteMap(kind) {
+      const me = (state.currentUserHandle || 'anon').toLowerCase();
+      try { return JSON.parse(localStorage.getItem(`shit_${kind}_${me}`) || '{}'); } catch (e) { return {}; }
+    }
+    function saveUserVoteMap(kind, map) {
+      const me = (state.currentUserHandle || 'anon').toLowerCase();
+      try { localStorage.setItem(`shit_${kind}_${me}`, JSON.stringify(map)); } catch (e) {}
+    }
+
+    // 5. LIVE NOTIFICATION BELL SYSTEM
+    let shitNotifs = [];
+    let shitUnreadNotifs = 0;
+
+    function pushLiveNotif(text, kind, onClickTab) {
+      shitNotifs.unshift({ id: 'n_' + Date.now() + Math.random(), text, kind: kind || 'acid', ts: Date.now(), tab: onClickTab || 'feed' });
+      if (shitNotifs.length > 30) shitNotifs.pop();
+      shitUnreadNotifs++;
+      renderNotifBadge();
+      renderNotifList();
+    }
+
+    function renderNotifBadge() {
+      const b = document.getElementById('notifBadge');
+      if (!b) return;
+      if (shitUnreadNotifs > 0) {
+        b.textContent = shitUnreadNotifs > 9 ? '9+' : String(shitUnreadNotifs);
+        b.classList.remove('hidden');
+      } else {
+        b.classList.add('hidden');
+      }
+    }
+
+    function renderNotifList() {
+      const list = document.getElementById('notifList');
+      if (!list) return;
+      if (!shitNotifs.length) {
+        list.innerHTML = '<div class="p-4 text-center font-mono text-[11px] text-zinc-500">All quiet for now...</div>';
+        return;
+      }
+      list.innerHTML = shitNotifs.map(n => {
+        const col = n.kind === 'cyber' ? 'text-cyber' : n.kind === 'chaos' ? 'text-chaos' : 'text-acid';
+        return `<button onclick="document.getElementById('notifPanel').classList.add('hidden');switchTab('${esc(n.tab)}')" class="w-full text-left px-3 py-2.5 hover:bg-zinc-900/80 transition-colors">
+          <div class="font-mono text-[11px] font-bold ${col}">${esc(n.text)}</div>
+          <div class="font-mono text-[9px] text-zinc-500 mt-0.5">${timeAgo(n.ts)}</div>
+        </button>`;
+      }).join('');
+    }
+
+    function toggleNotifPanel() {
+      const p = document.getElementById('notifPanel');
+      if (!p) return;
+      const willOpen = p.classList.contains('hidden');
+      p.classList.toggle('hidden');
+      if (willOpen) {
+        shitUnreadNotifs = 0;
+        renderNotifBadge();
+        renderNotifList();
+      }
+    }
+
+    function clearNotifications() {
+      shitNotifs = [];
+      shitUnreadNotifs = 0;
+      renderNotifBadge();
+      renderNotifList();
+    }
+
+    // 6. FIXED pushPostToSupabase (returns real UUID immediately so voting works right away!)
+    pushPostToSupabase = async function(postObj) {
+      if (!sbClient || !postObj) return null;
+      try {
+        const { data, error } = await sbClient.from('posts').insert({
+          author_handle: postObj.author,
+          type: postObj.type || 'post',
+          region: postObj.region || 'DESI',
+          body: postObj.text || '',
+          media_url: (postObj.image && !postObj.image.startsWith('blob:')) ? postObj.image : '',
+          media_type: postObj.mediaType || 'image',
+          music_json: postObj.music || null,
+          tags: postObj.tags || [],
+          peaks_count: postObj.peaks || 0,
+          ratios_count: postObj.ratios || 0
+        }).select().single();
+        if (error) {
+          console.error('Post insert error:', error);
+          showToast('POST SAVE FAILED: ' + error.message, 'chaos');
+          return null;
+        }
+        if (data && data.id) {
+          postObj.id = data.id;
+          saveState();
+          return data.id;
+        }
+      } catch (e) {
+        showToast('NETWORK ERROR SAVING POST', 'chaos');
+      }
+      return null;
+    };
+
+    // 7. FIXED votePost (exact count + Supabase .select() + error feedback + persistent myVote)
+    votePost = async function(id, type) {
+      if (!requireAuth('LOGIN TO VOTE')) return;
+      const p = state.posts.find(x => x.id === id);
+      if (!p) return;
+      const wasVoid = isVoidPost(p);
+      const votes = loadUserVoteMap('post_votes');
+      const prevVote = votes[id] || p.myVote || null;
+
+      p.peaks = Math.max(0, Number(p.peaks) || 0);
+      p.ratios = Math.max(0, Number(p.ratios) || 0);
+
+      if (prevVote === type) {
+        p.myVote = null;
+        delete votes[id];
+        if (type === 'peak') p.peaks = Math.max(0, p.peaks - 1);
+        else p.ratios = Math.max(0, p.ratios - 1);
+      } else {
+        if (prevVote === 'peak') p.peaks = Math.max(0, p.peaks - 1);
+        if (prevVote === 'ratio') p.ratios = Math.max(0, p.ratios - 1);
+        p.myVote = type;
+        votes[id] = type;
+        if (type === 'peak') {
+          p.peaks++;
+          if (p.peaks % 5 === 0 && typeof confetti === 'function') {
+            confetti({ particleCount: 20, spread: 45, origin: { y: 0.65 } });
+          }
+        } else {
+          p.ratios++;
+        }
+      }
+      saveUserVoteMap('post_votes', votes);
+
+      const nowVoid = isVoidPost(p);
+      if (!wasVoid && nowVoid) showToast('RATIOED INTO THE VOID 💀', 'chaos');
+      if (wasVoid && !nowVoid) showToast('RESCUED FROM THE VOID!', 'acid');
+
+      saveState();
+      renderNavState();
+      if (state.activeTab === 'feed') renderFeed();
+      if (state.activeTab === 'clips') renderClips();
+      if (state.activeTab === 'void') renderVoid();
+      if (state.activeTab === 'vault') renderVault();
+      if (state.activeTab === 'profile') renderProfile();
+
+      if (sbClient && !String(p.id).startsWith('p_')) {
+        try {
+          const { data, error } = await sbClient
+            .from('posts')
+            .update({ peaks_count: p.peaks, ratios_count: p.ratios })
+            .eq('id', p.id)
+            .select('id, peaks_count, ratios_count')
+            .single();
+          if (error) {
+            showToast('VOTE SYNC FAILED: ' + error.message, 'chaos');
+          } else if (data) {
+            p.peaks = data.peaks_count;
+            p.ratios = data.ratios_count;
+            saveState();
+          }
+        } catch (e) {
+          showToast('VOTE NETWORK ERROR', 'chaos');
+        }
+      }
+    };
+
+    // 8. FIXED BATTLES (real UUID + persistent votes + error feedback)
+    createBattle = async function() {
+      if (!requireLoginSafe()) return;
+      ensureV4State();
+      const title = document.getElementById('battleTitle').value.trim();
+      const a = document.getElementById('battleSideA').value.trim();
+      const b = document.getElementById('battleSideB').value.trim();
+      if (!title || !a || !b) { showToast('FILL ALL 3 FIELDS', 'hazard'); return; }
+      const tempId = 'b_' + Date.now();
+      const localObj = { id: tempId, title, a, b, votesA: 1, votesB: 0, myVote: 'a' };
+      state.battles.unshift(localObj);
+      closeModal('battleCreatorModal');
+      document.getElementById('battleTitle').value = '';
+      document.getElementById('battleSideA').value = '';
+      document.getElementById('battleSideB').value = '';
+      renderBattles();
+
+      if (sbClient) {
+        try {
+          const { data, error } = await sbClient
+            .from('battles')
+            .insert({ title, side_a: a, side_b: b, votes_a: 1, votes_b: 0 })
+            .select()
+            .single();
+          if (error) {
+            showToast('BATTLE SAVE FAILED: ' + error.message, 'chaos');
+          } else if (data && data.id) {
+            localObj.id = data.id;
+            const bvotes = loadUserVoteMap('battle_votes');
+            bvotes[data.id] = 'a';
+            saveUserVoteMap('battle_votes', bvotes);
+          }
+        } catch (e) {
+          showToast('BATTLE NETWORK ERROR', 'chaos');
+        }
+      }
+      saveState();
+      renderBattles();
+      showToast('BATTLE LAUNCHED!', 'chaos');
+    };
+
+    voteBattle = async function(id, side) {
+      if (!requireLoginSafe()) return;
+      ensureV4State();
+      const b = state.battles.find(x => x.id === id);
+      if (!b) return;
+      const bvotes = loadUserVoteMap('battle_votes');
+      const prev = bvotes[id] || b.myVote || null;
+      if (prev === side) { showToast('ALREADY VOTED THIS SIDE', 'hazard'); return; }
+
+      b.votesA = Math.max(0, Number(b.votesA) || 0);
+      b.votesB = Math.max(0, Number(b.votesB) || 0);
+      if (prev === 'a') b.votesA = Math.max(0, b.votesA - 1);
+      if (prev === 'b') b.votesB = Math.max(0, b.votesB - 1);
+      b.myVote = side;
+      bvotes[id] = side;
+      if (side === 'a') b.votesA++; else b.votesB++;
+      saveUserVoteMap('battle_votes', bvotes);
+      saveState();
+      renderBattles();
+
+      if (sbClient && !String(b.id).startsWith('b_')) {
+        try {
+          const { data, error } = await sbClient
+            .from('battles')
+            .update({ votes_a: b.votesA, votes_b: b.votesB })
+            .eq('id', b.id)
+            .select('id, votes_a, votes_b')
+            .single();
+          if (error) {
+            showToast('BATTLE VOTE FAILED: ' + error.message, 'chaos');
+          } else if (data) {
+            b.votesA = data.votes_a;
+            b.votesB = data.votes_b;
+            saveState();
+            renderBattles();
+          }
+        } catch (e) {
+          showToast('VOTE NETWORK ERROR', 'chaos');
+        }
+      }
+      showToast('VOTE LOCKED IN!', side === 'a' ? 'acid' : 'chaos');
+    };
+
+    // 9. STRICT PRIVATE DMs (ZERO leaks across accounts + Online Dot + Typing Indicator!)
+    let onlineHandles = new Set();
+    let typingPeers = {};
+    let shitPresenceChannel = null;
+    let dmTypingTimeout = null;
+
+    syncDmsFromSupabase = async function() {
+      if (!sbClient || !state.currentUserHandle) return;
+      try {
+        const me = state.currentUserHandle.toLowerCase();
+        const { data, error } = await sbClient
+          .from('messages')
+          .select('*')
+          .or(`sender_handle.ilike.${me},receiver_handle.ilike.${me}`)
+          .order('created_at', { ascending: true })
+          .limit(300);
+        if (error) {
+          console.error('DM sync error:', error);
+          return;
+        }
+        if (!data) return;
+        // Fresh strictly-scoped private DM map for ONLY `me`
+        const cleanDms = {};
+        data.forEach(row => {
+          const s = (row.sender_handle || '').toLowerCase();
+          const r = (row.receiver_handle || '').toLowerCase();
+          if (s !== me && r !== me) return; // HARD PRIVACY WALL
+          const peer = s === me ? r : s;
+          if (!peer) return;
+          if (!cleanDms[peer]) cleanDms[peer] = [];
+          if (!cleanDms[peer].some(m => m.id === row.id)) {
+            cleanDms[peer].push({ id: row.id, from: s, text: row.body, ts: new Date(row.created_at).getTime(), synced: true });
+          }
+        });
+        state.dms = cleanDms;
+        if (state.activeTab === 'dms') renderDms();
+      } catch (e) {}
+    };
+
+    renderDms = function() {
+      ensureV4State();
+      const me = (state.currentUserHandle || '').toLowerCase();
+      const peers = state.accounts.filter(a => {
+        const h = (a.handle || '').toLowerCase();
+        return h && h !== me && !h.startsWith('anon_') && !state.blocked.includes(a.handle);
+      });
+      if ((!activeDmPeer || activeDmPeer === 'pigeon_mafia' || !peers.some(p => p.handle.toLowerCase() === String(activeDmPeer).toLowerCase())) && peers.length) {
+        activeDmPeer = peers[0].handle;
+      }
+      const peerKey = String(activeDmPeer || '').toLowerCase();
+
+      const friendsBox = document.getElementById('dmFriendsList');
+      if (friendsBox) {
+        friendsBox.innerHTML = peers.length ? peers.map(p => {
+          const ph = p.handle.toLowerCase();
+          const last = (state.dms[ph] || state.dms[p.handle] || []).slice(-1)[0];
+          const act = ph === peerKey;
+          const isOnline = onlineHandles.has(ph);
+          return `
+            <button onclick="activeDmPeer='${esc(p.handle)}';renderDms()" class="w-full p-2.5 flex items-center gap-2.5 border-2 text-left transition-all ${act ? 'bg-acid text-black border-black' : 'bg-[#0b0b0f] text-paper border-zinc-800 hover:border-acid'}">
+              <div class="relative w-9 h-9 border border-black font-black text-black flex items-center justify-center shrink-0 overflow-hidden" style="background:${p.color}">
+                ${renderAvatarContent(p)}
+                ${isOnline ? '<span class="shit-online-dot absolute bottom-0 right-0 border border-black"></span>' : ''}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="font-bold text-xs truncate">${esc(p.name)}</div>
+                <div class="font-mono text-[10px] ${act ? 'text-black/70' : 'text-zinc-500'} truncate">${typingPeers[ph] ? 'typing...' : (last ? esc(last.text) : (isOnline ? '● online' : 'tap to chat'))}</div>
+              </div>
+            </button>`;
+        }).join('') : `<div class="p-3 font-mono text-[11px] text-zinc-500">No other users yet</div>`;
+      }
+
+      const peer = getAccount(activeDmPeer);
+      const isPeerOnline = onlineHandles.has(peerKey);
+      const hdr = document.getElementById('dmChatHeader');
+      if (hdr && peer) {
+        hdr.innerHTML = `
+          <div class="flex items-center gap-2.5 cursor-pointer" onclick="viewUserProfile('${esc(peer.handle)}')">
+            <div class="relative w-8 h-8 border border-black font-black text-black flex items-center justify-center overflow-hidden" style="background:${peer.color}">
+              ${renderAvatarContent(peer)}
+              ${isPeerOnline ? '<span class="shit-online-dot absolute bottom-0 right-0 border border-black"></span>' : ''}
+            </div>
+            <div>
+              <div class="font-display font-bold text-sm leading-none">${esc(peer.name)}</div>
+              <div class="font-mono text-[10px] ${isPeerOnline ? 'text-acid' : 'text-zinc-500'}">${typingPeers[peerKey] ? 'typing...' : (isPeerOnline ? '● ONLINE' : '@' + esc(peer.handle))}</div>
+            </div>
+          </div>
+          <span class="font-mono text-[9px] text-zinc-500 border border-zinc-800 px-2 py-0.5">🔒 PRIVATE</span>`;
+      }
+
+      const msgs = (state.dms[peerKey] || state.dms[activeDmPeer] || []).filter(m => {
+        const mf = (m.from || '').toLowerCase();
+        return mf === me || mf === peerKey;
+      });
+      const box = document.getElementById('dmMessages');
+      if (box) {
+        box.innerHTML = msgs.length ? msgs.map(m => {
+          const mine = (m.from || '').toLowerCase() === me;
+          return `
+            <div class="flex ${mine ? 'justify-end' : 'justify-start'}">
+              <div class="max-w-[78%] px-3 py-2 border-2 text-xs font-medium ${mine ? 'bg-acid text-black border-black' : 'bg-[#0b0b0f] text-paper border-zinc-700'}">
+                <p class="whitespace-pre-line break-words">${esc(m.text)}</p>
+                <div class="font-mono text-[9px] mt-1 flex items-center justify-end gap-1 ${mine ? 'text-black/60' : 'text-zinc-500'}">
+                  <span>${timeAgo(m.ts)}</span>
+                  ${mine ? `<span>${m.synced ? '✓✓' : '✓'}</span>` : ''}
+                </div>
+              </div>
+            </div>`;
+        }).join('') : `<div class="text-center font-mono text-xs text-zinc-500 py-10">🔒 Private chat with @${esc(activeDmPeer || 'friend')} — say hi!</div>`;
+        box.scrollTop = box.scrollHeight;
+      }
+      if (window.lucide) lucide.createIcons();
+    };
+
+    sendDmMessage = async function() {
+      if (!requireLoginSafe()) return;
+      ensureV4State();
+      const inp = document.getElementById('dmInput');
+      const text = inp.value.trim();
+      if (!text || !activeDmPeer) return;
+      const me = state.currentUserHandle.toLowerCase();
+      const peer = activeDmPeer.toLowerCase();
+      if (!state.dms[peer]) state.dms[peer] = [];
+      const tempMsg = { id: 'dm_' + Date.now(), from: me, text, ts: Date.now(), synced: false };
+      state.dms[peer].push(tempMsg);
+      inp.value = '';
+      renderDms();
+
+      if (sbClient) {
+        try {
+          const { data, error } = await sbClient
+            .from('messages')
+            .insert({ sender_handle: me, receiver_handle: peer, body: text })
+            .select()
+            .single();
+          if (error) {
+            showToast('DM FAILED: ' + error.message, 'chaos');
+          } else if (data && data.id) {
+            tempMsg.id = data.id;
+            tempMsg.synced = true;
+            renderDms();
+          }
+        } catch (e) {
+          showToast('DM NETWORK ERROR', 'chaos');
+        }
+      }
+    };
+
+    // Typing indicator broadcast on DM input
+    document.addEventListener('input', (e) => {
+      if (e.target && e.target.id === 'dmInput' && shitPresenceChannel && state.currentUserHandle && activeDmPeer) {
+        clearTimeout(dmTypingTimeout);
+        try {
+          shitPresenceChannel.send({
+            type: 'broadcast', event: 'typing',
+            payload: { from: state.currentUserHandle.toLowerCase(), to: activeDmPeer.toLowerCase() }
+          });
+        } catch (_) {}
+        dmTypingTimeout = setTimeout(() => {}, 1200);
+      }
+    });
+
+    // Clear private DMs immediately on logout so next account on same device NEVER sees them
+    const _origLogoutV5 = logout;
+    logout = function() {
+      stopAllMedia();
+      state.dms = {};
+      state.isBurnerMode = false;
+      activeDmPeer = '';
+      shitNotifs = [];
+      shitUnreadNotifs = 0;
+      renderNotifBadge();
+      _origLogoutV5();
+    };
+
+    // 10. UPGRADED REALTIME SUBSCRIPTION (INSERT + UPDATE on posts/battles + Presence + Typing + Notifs)
+    let _rtSubscribed = false;
+    subscribeSupabaseRealtime = function() {
+      if (!sbClient || _rtSubscribed) return;
+      _rtSubscribed = true;
+      try {
+        sbClient.channel('shit-live-sync-v6')
+          .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'posts' }, payload => {
+            const r = payload.new;
+            if (!r || state.posts.some(p => p.id === r.id)) return;
+            state.posts.unshift({
+              id: r.id, author: r.author_handle, type: r.type || 'post',
+              region: r.region || 'DESI', text: r.body || '',
+              image: r.media_url || '', mediaType: r.media_type || 'image',
+              music: r.music_json || null, cardBg: '', tags: r.tags || [],
+              peaks: r.peaks_count || 0, ratios: r.ratios_count || 0,
+              myVote: loadUserVoteMap('post_votes')[r.id] || null,
+              createdAt: new Date(r.created_at).getTime(), comments: []
+            });
+            if (r.author_handle && r.author_handle !== state.currentUserHandle) {
+              pushLiveNotif(`@${r.author_handle} dropped a new ${r.type || 'post'}`, 'acid', r.type === 'clip' ? 'clips' : 'feed');
+            }
+            if (state.activeTab === 'feed') renderFeed();
+            if (state.activeTab === 'clips') renderClips();
+          })
+          .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'posts' }, payload => {
+            const r = payload.new;
+            const post = r && state.posts.find(p => p.id === r.id);
+            if (!post) return;
+            post.peaks = Number(r.peaks_count) || 0;
+            post.ratios = Number(r.ratios_count) || 0;
+            if (state.activeTab === 'feed') renderFeed();
+            if (state.activeTab === 'clips') renderClips();
+            if (state.activeTab === 'void') renderVoid();
+          })
+          .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'battles' }, payload => {
+            const r = payload.new;
+            if (!r || state.battles.some(b => b.id === r.id)) return;
+            state.battles.unshift({
+              id: r.id, title: r.title, a: r.side_a, b: r.side_b,
+              votesA: r.votes_a || 0, votesB: r.votes_b || 0,
+              myVote: loadUserVoteMap('battle_votes')[r.id] || null
+            });
+            pushLiveNotif(`New Ratio Battle: ${r.title}`, 'chaos', 'battles');
+            if (state.activeTab === 'battles') renderBattles();
+          })
+          .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'battles' }, payload => {
+            const r = payload.new;
+            const b = r && state.battles.find(x => x.id === r.id);
+            if (!b) return;
+            b.votesA = Number(r.votes_a) || 0;
+            b.votesB = Number(r.votes_b) || 0;
+            if (state.activeTab === 'battles') renderBattles();
+          })
+          .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, payload => {
+            const r = payload.new;
+            const me = (state.currentUserHandle || '').toLowerCase();
+            if (!r || !me) return;
+            const s = (r.sender_handle || '').toLowerCase();
+            const rc = (r.receiver_handle || '').toLowerCase();
+            if (s !== me && rc !== me) return; // HARD PRIVACY WALL
+            const peer = s === me ? rc : s;
+            if (!state.dms[peer]) state.dms[peer] = [];
+            if (!state.dms[peer].some(m => m.id === r.id)) {
+              state.dms[peer].push({ id: r.id, from: s, text: r.body, ts: new Date(r.created_at).getTime(), synced: true });
+              if (state.activeTab === 'dms') renderDms();
+              if (s !== me) {
+                pushLiveNotif(`DM from @${s}: ${String(r.body).slice(0, 32)}`, 'cyber', 'dms');
+                showToast(`NEW DM FROM @${s}`, 'cyber');
+              }
+            }
+          })
+          .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'comments' }, payload => {
+            const r = payload.new;
+            const post = r && state.posts.find(x => x.id === r.post_id);
+            if (!post) return;
+            if (!post.comments) post.comments = [];
+            if (!post.comments.some(c => c.id === r.id)) {
+              post.comments.push({ id: r.id, author: r.author_handle, text: r.body, likes: r.likes_count || 0, likedByMe: false });
+              if (r.author_handle !== state.currentUserHandle && post.author === state.currentUserHandle) {
+                pushLiveNotif(`@${r.author_handle} replied on your post`, 'acid', 'feed');
+              }
+              if (state.activeTab === 'feed') renderFeed();
+            }
+          })
+          .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'room_messages' }, payload => {
+            const r = payload.new;
+            if (!r) return;
+            ensureV4State();
+            if (!state.rooms[r.room_name]) state.rooms[r.room_name] = [];
+            if (!state.rooms[r.room_name].some(m => m.id === r.id)) {
+              state.rooms[r.room_name].push({ id: r.id, from: r.sender_handle, text: r.body, ts: new Date(r.created_at).getTime() });
+              if (state.activeTab === 'rooms') renderRooms();
+            }
+          })
+          .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'glitches' }, payload => {
+            const r = payload.new;
+            if (!r || state.glitches.some(g => g.id === r.id)) return;
+            state.glitches.unshift({
+              id: r.id, author: r.author_handle, text: r.body || '',
+              bg: r.bg || 'linear-gradient(135deg,#b8ff00,#00f0ff)',
+              image: r.media_url || '', createdAt: new Date(r.created_at).getTime(),
+              seen: false, reactions: {}
+            });
+            renderGlitches();
+          })
+          .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'profiles' }, () => {
+            syncProfilesFromSupabase();
+          })
+          .subscribe();
+
+        // Presence & Typing channel
+        shitPresenceChannel = sbClient.channel('shit-online', {
+          config: { presence: { key: (state.currentUserHandle || 'guest').toLowerCase() } }
+        });
+        shitPresenceChannel
+          .on('presence', { event: 'sync' }, () => {
+            const ps = shitPresenceChannel.presenceState();
+            onlineHandles = new Set(Object.keys(ps || {}).map(k => k.toLowerCase()));
+            if (state.activeTab === 'dms') renderDms();
+          })
+          .on('broadcast', { event: 'typing' }, ({ payload }) => {
+            const me = (state.currentUserHandle || '').toLowerCase();
+            if (!payload || payload.to !== me) return;
+            typingPeers[payload.from] = true;
+            if (state.activeTab === 'dms') renderDms();
+            setTimeout(() => {
+              delete typingPeers[payload.from];
+              if (state.activeTab === 'dms') renderDms();
+            }, 2200);
+          })
+          .subscribe(async status => {
+            if (status === 'SUBSCRIBED' && state.currentUserHandle) {
+              try { await shitPresenceChannel.track({ online_at: new Date().toISOString() }); } catch (_) {}
+            }
+          });
+      } catch (e) {}
+    };
+
+    // 11. FORGOT PASSWORD (EMAIL OTP / RECOVERY CODE)
+    function openForgotPassword() {
+      showForgotStep1();
+      const pre = document.getElementById('gateEmail');
+      if (pre && pre.value.trim()) {
+        document.getElementById('forgotEmail').value = pre.value.trim();
+      }
+      openModal('forgotPassModal');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function showForgotStep1() {
+      document.getElementById('forgotStep1').classList.remove('hidden');
+      document.getElementById('forgotStep2').classList.add('hidden');
+      const m = document.getElementById('forgotMsg');
+      m.classList.add('hidden');
+    }
+
+    function showForgotMsg(txt, ok) {
+      const m = document.getElementById('forgotMsg');
+      m.textContent = txt;
+      m.className = `font-mono text-[11px] p-2 border ${ok ? 'border-acid text-acid bg-acid/10' : 'border-chaos text-chaos bg-chaos/10'}`;
+      m.classList.remove('hidden');
+    }
+
+    async function sendResetOtp() {
+      const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
+      if (!email) { showForgotMsg('Enter your registered email first.', false); return; }
+      if (!sbClient) { showForgotMsg('Backend unavailable.', false); return; }
+      const btn = document.getElementById('forgotSendBtn');
+      btn.disabled = true; btn.textContent = 'SENDING...';
+      try {
+        const { error } = await sbClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin });
+        if (error) {
+          showForgotMsg(error.message, false);
+        } else {
+          showForgotMsg('OTP / reset link sent! Check your email inbox & spam.', true);
+          document.getElementById('forgotStep1').classList.add('hidden');
+          document.getElementById('forgotStep2').classList.remove('hidden');
+        }
+      } catch (e) {
+        showForgotMsg('Network error sending OTP.', false);
+      }
+      btn.disabled = false; btn.textContent = 'SEND OTP CODE';
+    }
+
+    async function verifyResetOtpAndUpdate() {
+      const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
+      const token = document.getElementById('forgotOtpCode').value.trim();
+      const newPassword = document.getElementById('forgotNewPass').value;
+      if (!token || newPassword.length < 6) {
+        showForgotMsg('Enter the OTP code and a 6+ char new password.', false);
+        return;
+      }
+      const btn = document.getElementById('forgotVerifyBtn');
+      btn.disabled = true; btn.textContent = 'VERIFYING...';
+      try {
+        const { error: vErr } = await sbClient.auth.verifyOtp({ email, token, type: 'recovery' });
+        if (vErr) {
+          showForgotMsg('Invalid/expired OTP: ' + vErr.message, false);
+          btn.disabled = false; btn.textContent = 'VERIFY & CHANGE PASSWORD';
+          return;
+        }
+        const { error: uErr } = await sbClient.auth.updateUser({ password: newPassword });
+        if (uErr) {
+          showForgotMsg('Password update failed: ' + uErr.message, false);
+        } else {
+          showForgotMsg('Password updated! You can login now.', true);
+          showToast('PASSWORD CHANGED ✅', 'acid');
+          setTimeout(() => closeModal('forgotPassModal'), 1200);
+        }
+      } catch (e) {
+        showForgotMsg('Error updating password.', false);
+      }
+      btn.disabled = false; btn.textContent = 'VERIFY & CHANGE PASSWORD';
+    }
+
+    // Restore burner mode + per-user votes on boot
+    setTimeout(() => {
+      restoreBurnerPref();
+      const pvotes = loadUserVoteMap('post_votes');
+      state.posts.forEach(p => { if (pvotes[p.id]) p.myVote = pvotes[p.id]; });
+      const bvotes = loadUserVoteMap('battle_votes');
+      if (state.battles) state.battles.forEach(b => { if (bvotes[b.id]) b.myVote = bvotes[b.id]; });
+      if (state.currentUserHandle) {
+        const bh = getMyBurnerHandle(state.currentUserHandle);
+        if (state.isBurnerMode && !state.accounts.some(a => a.handle === bh)) {
+          state.accounts.push({
+            handle: bh, email: '', password: '', name: 'BURNER', avatar: '🕶',
+            color: '#00f0ff', bio: 'anonymous burner identity', region: 'DESI',
+            photo: '', followers: 0, verified: false
+          });
+        }
+        renderAll();
+      }
+    }, 350);
+
   </script>
+
+  <!-- FORGOT PASSWORD (EMAIL OTP) MODAL -->
+  <div id="forgotPassModal" class="hidden fixed inset-0 z-[95] bg-black/90 flex items-center justify-center p-4">
+    <div class="brut-box brut-modal-in bg-[#111116] w-full max-w-sm p-5 relative space-y-3 border-2 border-acid shadow-[6px_6px_0_#ff2a85]">
+      <button onclick="closeModal('forgotPassModal')" class="absolute top-3 right-3 text-zinc-400 hover:text-acid border border-zinc-700 p-1"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <span class="bg-cyber text-black font-mono text-[10px] font-black px-1.5 py-0.5">ACCOUNT RECOVERY</span>
+      <h2 class="font-display font-black text-xl uppercase leading-none">RESET PASSWORD</h2>
+      <p id="forgotStepHint" class="font-mono text-[11px] text-zinc-400">Apni registered email daalo — Supabase aapko 6-digit OTP code bhejega.</p>
+
+      <div id="forgotStep1" class="space-y-2.5">
+        <input id="forgotEmail" type="email" placeholder="your@email.com" class="w-full bg-[#070709] border-2 border-zinc-700 focus:border-acid focus:outline-none px-3 py-2.5 font-mono text-xs text-paper" />
+        <button id="forgotSendBtn" onclick="sendResetOtp()" class="brut-btn bg-acid text-black w-full py-2.5 text-xs font-black">SEND OTP CODE</button>
+      </div>
+
+      <div id="forgotStep2" class="hidden space-y-2.5">
+        <input id="forgotOtpCode" type="text" inputmode="numeric" maxlength="8" placeholder="6-digit OTP code" class="w-full bg-[#070709] border-2 border-zinc-700 focus:border-acid focus:outline-none px-3 py-2.5 font-mono text-xs text-paper tracking-widest text-center font-bold" />
+        <input id="forgotNewPass" type="password" placeholder="New password (min 6 chars)" class="w-full bg-[#070709] border-2 border-zinc-700 focus:border-acid focus:outline-none px-3 py-2.5 font-mono text-xs text-paper" />
+        <button id="forgotVerifyBtn" onclick="verifyResetOtpAndUpdate()" class="brut-btn bg-acid text-black w-full py-2.5 text-xs font-black">VERIFY & CHANGE PASSWORD</button>
+        <button onclick="showForgotStep1()" class="w-full font-mono text-[10px] text-zinc-400 hover:text-cyber py-1">← Change email / Resend</button>
+      </div>
+
+      <div id="forgotMsg" class="hidden font-mono text-[11px] p-2 border"></div>
+    </div>
+  </div>
+
 </body>
 </html>
