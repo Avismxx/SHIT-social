@@ -4757,6 +4757,270 @@ https://shit.social/post/${p.id}`);
       }
     }, 350);
 
+  
+    // ==================== SHIT v7.0 BULLETPROOF CLOUD ENGINE ====================
+    // Guaranteed fallback config so app connects even if external supabase_config.js fails/caches
+    const SHIT_FALLBACK_SB_URL = "https://ajdxinydutalzftreypc.supabase.co";
+    const SHIT_FALLBACK_SB_KEY = "sb_publishable_nonFQuCiwtY5OZsvID8pEA_8GEsCotx";
+
+    getSupabaseCreds = function() {
+      const cfg = window.SHIT_SUPABASE_CONFIG || {};
+      let url = (cfg.url || '').trim();
+      let key = (cfg.anonKey || '').trim();
+      if (!url || !key || url.includes('YOUR_PROJECT_ID')) {
+        url = SHIT_FALLBACK_SB_URL;
+        key = SHIT_FALLBACK_SB_KEY;
+      }
+      return { url, key };
+    };
+
+    // Guaranteed Supabase client helper
+    function ensureSbClient() {
+      if (sbClient) return sbClient;
+      try {
+        const { url, key } = getSupabaseCreds();
+        if (url && key && window.supabase && typeof window.supabase.createClient === 'function') {
+          sbClient = window.supabase.createClient(url, key);
+          return sbClient;
+        }
+      } catch (e) {
+        console.error('Supabase init error:', e);
+      }
+      return null;
+    }
+
+    // Loud error reporting on media upload (no silent blob: fallback!)
+    uploadMediaToSupabase = async function(file, folder) {
+      const client = ensureSbClient();
+      if (!client || !file) return null;
+      try {
+        const ext = (file.name.split('.').pop() || 'bin').replace(/[^a-z0-9]/gi, '');
+        const filePath = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+        const { error } = await client.storage.from('media').upload(filePath, file, { upsert: true, cacheControl: '3600' });
+        if (error) {
+          console.error('Storage upload error:', error);
+          showToast('MEDIA UPLOAD FAILED: ' + error.message, 'chaos');
+          return null;
+        }
+        const { data } = client.storage.from('media').getPublicUrl(filePath);
+        return data ? data.publicUrl : null;
+      } catch (e) {
+        showToast('UPLOAD NETWORK ERROR', 'chaos');
+        return null;
+      }
+    };
+
+    // Case-insensitive, loud-error syncProfilesFromSupabase
+    syncProfilesFromSupabase = async function() {
+      const client = ensureSbClient();
+      if (!client) return;
+      try {
+        const { data, error } = await client.from('profiles').select('*').limit(200);
+        if (error) {
+          console.error('Profiles sync error:', error);
+          return;
+        }
+        if (!data || !data.length) return;
+        let changed = false;
+        data.forEach(row => {
+          if (!row.handle) return;
+          const hLow = row.handle.toLowerCase();
+          const existing = state.accounts.find(a => (a.handle || '').toLowerCase() === hLow);
+          if (existing) {
+            if (row.display_name && existing.name !== row.display_name) { existing.name = row.display_name; changed = true; }
+            if (row.bio && existing.bio !== row.bio) { existing.bio = row.bio; changed = true; }
+            if (row.photo_url && existing.photo !== row.photo_url) { existing.photo = row.photo_url; changed = true; }
+            if (typeof row.followers_count === 'number' && existing.followers !== row.followers_count) { existing.followers = row.followers_count; changed = true; }
+          } else {
+            state.accounts.push({
+              handle: row.handle, email: '', password: '',
+              name: row.display_name || row.handle,
+              avatar: (row.display_name || row.handle).slice(0, 2).toUpperCase(),
+              color: '#b8ff00', bio: row.bio || '', region: row.region || 'DESI',
+              photo: row.photo_url || '', followers: row.followers_count || 0, verified: Boolean(row.verified)
+            });
+            changed = true;
+          }
+        });
+        if (changed) {
+          saveState();
+          if (state.activeTab === 'dms') renderDms();
+          if (state.activeTab === 'feed') renderRightSidebar();
+          if (state.activeTab === 'profile') renderProfile();
+        }
+      } catch (e) {
+        console.error('Profiles sync exception:', e);
+      }
+    };
+
+    // Loud-error syncPostsFromSupabase (also updates live PEAK/RATIO counts!)
+    syncPostsFromSupabase = async function() {
+      const client = ensureSbClient();
+      if (!client) return;
+      try {
+        const { data, error } = await client
+          .from('posts')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(80);
+        if (error) {
+          console.error('Posts sync error:', error);
+          return;
+        }
+        if (!data) return;
+        const pvotes = (typeof loadUserVoteMap === 'function') ? loadUserVoteMap('post_votes') : {};
+        let changed = false;
+        data.forEach(row => {
+          const existing = state.posts.find(p => p.id === row.id);
+          if (existing) {
+            const np = Number(row.peaks_count) || 0;
+            const nr = Number(row.ratios_count) || 0;
+            if (existing.peaks !== np || existing.ratios !== nr) {
+              existing.peaks = np; existing.ratios = nr; changed = true;
+            }
+            if (row.media_url && existing.image !== row.media_url) {
+              existing.image = row.media_url; changed = true;
+            }
+          } else {
+            state.posts.push({
+              id: row.id,
+              author: row.author_handle,
+              type: row.type || 'post',
+              region: row.region || 'DESI',
+              text: row.body || '',
+              image: row.media_url || '',
+              mediaType: row.media_type || 'image',
+              music: row.music_json || null,
+              cardBg: '',
+              tags: row.tags || [],
+              peaks: Number(row.peaks_count) || 0,
+              ratios: Number(row.ratios_count) || 0,
+              myVote: pvotes[row.id] || null,
+              createdAt: new Date(row.created_at).getTime(),
+              comments: []
+            });
+            changed = true;
+          }
+        });
+        if (changed) {
+          state.posts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          saveState();
+          if (state.activeTab === 'feed') renderFeed();
+          if (state.activeTab === 'clips') renderClips();
+          if (state.activeTab === 'void') renderVoid();
+          if (state.activeTab === 'leaderboard') renderLeaderboard();
+        }
+      } catch (e) {
+        console.error('Posts sync exception:', e);
+      }
+    };
+
+    // Loud-error syncGlitchesFromSupabase
+    syncGlitchesFromSupabase = async function() {
+      const client = ensureSbClient();
+      if (!client) return;
+      try {
+        const cutoff = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+        const { data, error } = await client.from('glitches').select('*').gte('created_at', cutoff).order('created_at', { ascending: false }).limit(50);
+        if (error) { console.error('Glitches sync error:', error); return; }
+        if (!data) return;
+        let changed = false;
+        data.forEach(row => {
+          if (!state.glitches.some(g => g.id === row.id)) {
+            state.glitches.push({
+              id: row.id, author: row.author_handle, text: row.body || '',
+              bg: row.bg || 'linear-gradient(135deg,#b8ff00,#00f0ff)',
+              image: row.media_url || '', createdAt: new Date(row.created_at).getTime(),
+              seen: false, reactions: {}
+            });
+            changed = true;
+          }
+        });
+        if (changed) {
+          state.glitches.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          saveState();
+          renderGlitches();
+        }
+      } catch (e) { console.error('Glitches sync exception:', e); }
+    };
+
+    // Loud-error syncBattlesFromSupabase (updates live votesA/votesB too!)
+    syncBattlesFromSupabase = async function() {
+      const client = ensureSbClient();
+      if (!client) return;
+      try {
+        const { data, error } = await client.from('battles').select('*').order('created_at', { ascending: false }).limit(40);
+        if (error) { console.error('Battles sync error:', error); return; }
+        if (!data) return;
+        ensureV4State();
+        const bvotes = (typeof loadUserVoteMap === 'function') ? loadUserVoteMap('battle_votes') : {};
+        let changed = false;
+        data.forEach(row => {
+          const existing = state.battles.find(b => b.id === row.id);
+          if (existing) {
+            const va = Number(row.votes_a) || 0;
+            const vb = Number(row.votes_b) || 0;
+            if (existing.votesA !== va || existing.votesB !== vb) {
+              existing.votesA = va; existing.votesB = vb; changed = true;
+            }
+          } else {
+            state.battles.push({
+              id: row.id, title: row.title, a: row.side_a, b: row.side_b,
+              votesA: Number(row.votes_a) || 0, votesB: Number(row.votes_b) || 0,
+              myVote: bvotes[row.id] || null
+            });
+            changed = true;
+          }
+        });
+        if (changed) {
+          saveState();
+          if (state.activeTab === 'battles') renderBattles();
+        }
+      } catch (e) { console.error('Battles sync exception:', e); }
+    };
+
+    // Master parallel cloud sync + 10-second mobile fallback polling
+    let _shitSyncBusy = false;
+    async function syncAllCloudLive(forceShowError) {
+      if (_shitSyncBusy || document.hidden) return;
+      const client = ensureSbClient();
+      if (!client) {
+        if (forceShowError) showToast('BACKEND NOT CONNECTED — CHECK INTERNET', 'chaos');
+        return;
+      }
+      _shitSyncBusy = true;
+      try {
+        await Promise.allSettled([
+          syncProfilesFromSupabase(),
+          syncPostsFromSupabase(),
+          syncGlitchesFromSupabase(),
+          syncBattlesFromSupabase(),
+          syncRoomMessagesFromSupabase(),
+          syncCommentsFromSupabase(),
+          state.currentUserHandle ? syncDmsFromSupabase() : Promise.resolve(),
+          state.currentUserHandle ? syncFollowsAndBlocksFromSupabase() : Promise.resolve()
+        ]);
+      } finally {
+        _shitSyncBusy = false;
+      }
+    }
+
+    // Boot immediately + retry every 10s so Indian mobile 4G/5G drops never break live sync!
+    setTimeout(() => {
+      ensureSbClient();
+      if (typeof subscribeSupabaseRealtime === 'function') subscribeSupabaseRealtime();
+      syncAllCloudLive(true);
+    }, 500);
+
+    setInterval(() => {
+      if (!document.hidden) syncAllCloudLive(false);
+    }, 10000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) syncAllCloudLive(false);
+    });
+    window.addEventListener('focus', () => syncAllCloudLive(false));
+
   </script>
 
   <!-- FORGOT PASSWORD (EMAIL OTP) MODAL -->
